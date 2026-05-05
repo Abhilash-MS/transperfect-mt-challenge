@@ -1,0 +1,25 @@
+# Core ML
+torch>=2.1.0
+pytorch-lightning>=2.1.0
+transformers>=4.36.0
+datasets>=2.16.0
+tokenizers>=0.15.0
+sentencepiece>=0.1.99
+
+# Evaluation
+sacrebleu>=2.3.1
+bert-score>=0.3.13
+
+# Data
+openpyxl>=3.1.2
+pandas>=2.1.0
+numpy>=1.24.0
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.66.0
+rich>=13.7.0
+
+# Optional: experiment tracking
+# tensorboard>=2.14.0
+# wandb>=0.16.0

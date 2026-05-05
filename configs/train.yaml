@@ -1,0 +1,35 @@
+# ── Model ──────────────────────────────────────────────────────────────────────
+model_name: Helsinki-NLP/opus-mt-en-nl   # ~74M params, already strong EN→NL baseline
+
+# ── Data ───────────────────────────────────────────────────────────────────────
+train_file: data/processed/train.jsonl
+dev_file:   data/processed/dev.jsonl
+
+max_src_len: 128        # tokens; software strings are typically short
+max_tgt_len: 128
+
+# ── Training ───────────────────────────────────────────────────────────────────
+max_epochs:  5
+batch_size:  32         # reduce to 16 if GPU OOM; increase grad_accum accordingly
+grad_accum:  1          # effective batch = batch_size * grad_accum
+num_workers: 4
+
+lr:           2.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.10      # first 10 % of steps are linear warm-up
+
+precision: "bf16-mixed"  # use "16-mixed" for older GPUs; "32-true" for CPU-only
+
+patience: 3             # early stopping patience (epochs without val/loss improvement)
+
+# ── Checkpointing ──────────────────────────────────────────────────────────────
+checkpoint_dir: models/checkpoints
+
+# ── Reproducibility ────────────────────────────────────────────────────────────
+seed: 42
+
+# ── Evaluation ─────────────────────────────────────────────────────────────────
+# Called separately via scripts/evaluate.py — not part of training loop.
+# Adjust paths as needed.
+eval_xlsx:   data/Dataset_Challenge_1.xlsx
+results_dir: results/

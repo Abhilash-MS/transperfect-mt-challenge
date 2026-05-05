@@ -1,0 +1,19 @@
+{
+  "Baseline (Helsinki-NLP/opus-mt-en-nl)": {
+    "Challenge set (Transperfect)": {
+      "BLEU": 30.31,
+      "chrF2++": 59.51,
+      "TER": 52.2
+    },
+    "KDE4 test (software domain)": {
+      "BLEU": 50.69,
+      "chrF2++": 65.1,
+      "TER": 41.44
+    },
+    "KDE4 general proxy (first 500)": {
+      "BLEU": 32.9,
+      "chrF2++": 54.69,
+      "TER": 64.7
+    }
+  }
+}
